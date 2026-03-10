@@ -21,6 +21,16 @@ export default function Navbar() {
               Reviews
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/recommendations" className={({ isActive }) => isActive ? 'active' : ''}>
+              Picks
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/stats" className={({ isActive }) => isActive ? 'active' : ''}>
+              Stats
+            </NavLink>
+          </li>
           {user && (
             <>
               <li>
@@ -31,6 +41,11 @@ export default function Navbar() {
               <li>
                 <NavLink to="/admin/reviews/new" className={({ isActive }) => isActive ? 'active' : ''}>
                   + Review
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/admin/categories" className={({ isActive }) => isActive ? 'active' : ''}>
+                  Categories
                 </NavLink>
               </li>
             </>

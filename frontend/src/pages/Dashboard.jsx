@@ -14,14 +14,22 @@ const SORT_OPTIONS = [
 export default function Dashboard() {
   const { user } = useAuth()
   const [books, setBooks] = useState([])
+  const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
+  const [categoryFilter, setCategoryFilter] = useState('all')
   const [sortBy, setSortBy] = useState('created_at')
 
   useEffect(() => {
+    supabase.from('categories').select('name').order('name').then(({ data }) => {
+      setCategories(data?.map(c => c.name) || [])
+    })
+  }, [])
+
+  useEffect(() => {
     fetchBooks()
-  }, [statusFilter, sortBy])
+  }, [statusFilter, categoryFilter, sortBy])
 
   async function fetchBooks() {
     setLoading(true)
@@ -32,6 +40,10 @@ export default function Dashboard() {
 
     if (statusFilter !== 'all') {
       query = query.eq('status', statusFilter)
+    }
+
+    if (categoryFilter !== 'all') {
+      query = query.eq('category', categoryFilter)
     }
 
     const { data } = await query
@@ -83,6 +95,19 @@ export default function Dashboard() {
               </option>
             ))}
           </select>
+          {categories.length > 0 && (
+            <select
+              className="form-select"
+              value={categoryFilter}
+              onChange={e => setCategoryFilter(e.target.value)}
+              style={{ width: 'auto' }}
+            >
+              <option value="all">All Categories</option>
+              {categories.map(c => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          )}
           <select
             className="form-select"
             value={sortBy}
@@ -99,7 +124,7 @@ export default function Dashboard() {
           <div className="loading">SCANNING LIBRARY...</div>
         ) : filtered.length === 0 ? (
           <div className="empty-state">
-            <h3>{search || statusFilter !== 'all' ? 'No matches found' : 'Library is empty'}</h3>
+            <h3>{search || statusFilter !== 'all' || categoryFilter !== 'all' ? 'No matches found' : 'Library is empty'}</h3>
             <p>{user ? 'Add your first book to get started.' : 'Check back soon.'}</p>
           </div>
         ) : (

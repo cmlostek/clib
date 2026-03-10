@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import TagInput from '../../components/TagInput'
@@ -12,6 +12,7 @@ const INITIAL = {
   purchase_link: '',
   genres: [],
   tags: [],
+  category: '',
   status: 'backlog',
   date_finished: '',
 }
@@ -19,8 +20,15 @@ const INITIAL = {
 export default function AddBook() {
   const navigate = useNavigate()
   const [form, setForm] = useState(INITIAL)
+  const [categories, setCategories] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    supabase.from('categories').select('name').order('name').then(({ data }) => {
+      setCategories(data?.map(c => c.name) || [])
+    })
+  }, [])
 
   function set(key, value) {
     setForm(f => ({ ...f, [key]: value }))
@@ -36,6 +44,7 @@ export default function AddBook() {
       cover_image_url: form.cover_image_url || null,
       purchase_link: form.purchase_link || null,
       date_finished: form.date_finished || null,
+      category: form.category || null,
     }
 
     const { data, error } = await supabase.from('books').insert([payload]).select().single()
@@ -119,6 +128,20 @@ export default function AddBook() {
                 onChange={v => set('tags', v)}
                 placeholder="Type tag, press Enter..."
               />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Category</label>
+              <select
+                className="form-select"
+                value={form.category}
+                onChange={e => set('category', e.target.value)}
+              >
+                <option value="">— None —</option>
+                {categories.map(c => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
             </div>
 
             <div className="form-group">

@@ -30,6 +30,12 @@ export default function BookCard({ book }) {
           {rating && <StarRating value={rating} />}
         </div>
 
+        {book.category && (
+          <div>
+            <span className="badge badge-category">{book.category}</span>
+          </div>
+        )}
+
         {book.genres?.length > 0 && (
           <div className="book-card-genres">
             {book.genres.slice(0, 2).map(g => (

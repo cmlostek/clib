@@ -88,6 +88,18 @@ export default function BookDetail() {
               </p>
             )}
 
+            {book.category && (
+              <div>
+                <span className="badge badge-category">{book.category}</span>
+              </div>
+            )}
+
+            {book.reread_count > 0 && (
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent-green)' }}>
+                Reread {book.reread_count}×
+              </p>
+            )}
+
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
               {book.purchase_link && (
                 <a

@@ -12,6 +12,9 @@ import AddBook from './pages/admin/AddBook'
 import EditBook from './pages/admin/EditBook'
 import AddReview from './pages/admin/AddReview'
 import EditReview from './pages/admin/EditReview'
+import Categories from './pages/admin/Categories'
+import Stats from './pages/Stats'
+import Recommendations from './pages/Recommendations'
 
 export default function App() {
   return (
@@ -24,6 +27,8 @@ export default function App() {
             <Route path="/books/:id" element={<BookDetail />} />
             <Route path="/reviews" element={<ReviewFeed />} />
             <Route path="/reviews/:id" element={<ReviewDetail />} />
+            <Route path="/recommendations" element={<Recommendations />} />
+            <Route path="/stats" element={<Stats />} />
             <Route path="/login" element={<Login />} />
             <Route
               path="/admin/books/new"
@@ -40,6 +45,10 @@ export default function App() {
             <Route
               path="/admin/reviews/:id/edit"
               element={<ProtectedRoute><EditReview /></ProtectedRoute>}
+            />
+            <Route
+              path="/admin/categories"
+              element={<ProtectedRoute><Categories /></ProtectedRoute>}
             />
           </Routes>
         </HashRouter>
